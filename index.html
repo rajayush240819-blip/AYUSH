@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Mahi ❤️</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(-45deg,#ff4d6d,#ff758f,#ff8fa3,#ffc2d1);
+      background-size:400% 400%;
+      animation:bg 10s ease infinite;
+    }
+
+    @keyframes bg{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    .card{
+      width:90%;
+      max-width:430px;
+      background:rgba(255,255,255,0.15);
+      backdrop-filter: blur(15px);
+      border-radius:30px;
+      padding:40px 30px;
+      text-align:center;
+      box-shadow:0 10px 40px rgba(0,0,0,0.2);
+      border:1px solid rgba(255,255,255,0.2);
+    }
+
+    .heart{
+      font-size:75px;
+      animation:beat 1s infinite;
+      margin-bottom:10px;
+    }
+
+    @keyframes beat{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.15);}
+      100%{transform:scale(1);}
+    }
+
+    h1{
+      color:white;
+      font-size:35px;
+      margin-bottom:15px;
+    }
+
+    p{
+      color:white;
+      font-size:18px;
+      line-height:1.8;
+      margin-bottom:30px;
+    }
+
+    .buttons{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+    }
+
+    button{
+      border:none;
+      padding:14px 30px;
+      border-radius:50px;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:bold;
+    }
+
+    #yes{
+      background:white;
+      color:#ff3366;
+    }
+
+    #yes:hover{
+      transform:scale(1.1);
+    }
+
+    #no{
+      background:rgba(255,255,255,0.2);
+      color:white;
+      position:relative;
+    }
+
+    .result{
+      margin-top:25px;
+      color:white;
+      font-size:24px;
+      display:none;
+      animation:pop 1s ease;
+    }
+
+    @keyframes pop{
+      from{
+        opacity:0;
+        transform:scale(0.5);
+      }
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    .floating{
+      position:absolute;
+      font-size:25px;
+      color:white;
+      animation:float 8s linear infinite;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(100vh);
+        opacity:0;
+      }
+      100%{
+        transform:translateY(-120vh);
+        opacity:1;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Romantic Song -->
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Floating Hearts -->
+  <div class="floating" style="left:10%; animation-delay:0s;">❤️</div>
+  <div class="floating" style="left:30%; animation-delay:2s;">💖</div>
+  <div class="floating" style="left:50%; animation-delay:4s;">💕</div>
+  <div class="floating" style="left:70%; animation-delay:1s;">💘</div>
+  <div class="floating" style="left:90%; animation-delay:3s;">❤️</div>
+
+  <div class="card">
+
+    <div class="heart">💖</div>
+
+    <h1>Mahi ❤️</h1>
+
+    <p>
+      Every moment with you feels special ✨  
+      <br><br>
+      Your smile is my favorite thing in this world 🌸  
+      <br><br>
+      I don’t need anything else,  
+      I just need YOU ❤️  
+      <br><br>
+      <b>Will You Be Mine Forever? 🥺</b>
+    </p>
+
+    <div class="buttons">
+      <button id="yes">Yes 💞</button>
+      <button id="no">No 😅</button>
+    </div>
+
+    <div class="result" id="result">
+      Yayyyy Mahi 💖  
+      <br>
+      You made me the happiest person alive ✨
+    </div>
+
+  </div>
+
+  <script>
+
+    const yes = document.getElementById("yes");
+    const no = document.getElementById("no");
+    const result = document.getElementById("result");
+
+    yes.addEventListener("click", () => {
+      result.style.display = "block";
+    });
+
+    no.addEventListener("mouseover", () => {
+
+      const x = Math.floor(Math.random() * 250) - 100;
+      const y = Math.floor(Math.random() * 200) - 100;
+
+      no.style.transform = `translate(${x}px, ${y}px)`;
+
+    });
+
+  </script>
+
+</body>
+</html>
